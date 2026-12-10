@@ -2,8 +2,8 @@ import type { NextConfig } from "next";
 import { STATIC_HEADERS } from "./lib/security";
 
 const nextConfig: NextConfig = {
-  cacheComponents: true,
-  partialPrefetching: true,
+  // No Cache Components / partial prerendering: every page must render per request so
+  // Next.js can stamp the CSP nonce from proxy.ts onto its scripts.
   poweredByHeader: false,
   turbopack: {
     rules: {

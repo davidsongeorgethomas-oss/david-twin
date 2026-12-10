@@ -23,7 +23,7 @@ function friendlyError(error: Error | undefined): string | null {
 }
 
 export function Chat() {
-  const { messages, sendMessage, status, stop, error, setMessages, clearError } = useChat<TwinUIMessage>({
+  const { messages, sendMessage, status, stop, error, setMessages, clearError, regenerate } = useChat<TwinUIMessage>({
     transport: new DefaultChatTransport({ api: "/api/chat" }),
   });
   const [input, setInput] = useState("");
@@ -112,9 +112,12 @@ export function Chat() {
         )}
 
         {errorText && (
-          <p className="notice" role="alert">
-            {errorText}
-          </p>
+          <div className="notice" role="alert">
+            <p>{errorText}</p>
+            <button type="button" className="ghost" onClick={() => regenerate()} disabled={busy}>
+              Try again
+            </button>
+          </div>
         )}
 
         {outOfTurns && !busy && (
