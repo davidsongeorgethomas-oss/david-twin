@@ -43,3 +43,6 @@ next-env.d.ts
 
 # private source material (Claude reads it, never committed)
 MASTER_RESUME.md
+
+# generated at build time by scripts/build-index.ts
+/lib/search/generated/
