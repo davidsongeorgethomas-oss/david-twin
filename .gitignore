@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+!.env.example
+
+# private source material (Claude reads it, never committed)
+MASTER_RESUME.md
