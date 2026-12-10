@@ -12,9 +12,12 @@
     "prebuild": "npm run index",
     "test": "vitest run",
     "test:watch": "vitest",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "pretest": "npm run index"
   },
   "dependencies": {
+    "@ai-sdk/anthropic": "^4.0.119",
+    "@ai-sdk/react": "^4.0.199",
     "ai": "^7.1.4",
     "minisearch": "^7.2.0",
     "next": "16.5.1",
@@ -23,6 +26,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@ai-sdk/provider": "^4.0.40",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^24.19.4",
     "@types/react": "^19",
