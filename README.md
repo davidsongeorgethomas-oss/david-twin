@@ -1,6 +1,6 @@
 # Ask David: an AI twin that only says what's true
 
-**Live:** https://ask.davidsongeorgethomas.com (coming soon) · **Portfolio:** https://davidsongeorgethomas.com
+**Live:** https://ask.davidsongeorgethomas.com · also inside my portfolio (click Byte, or project 06) at https://davidsongeorgethomas.com
 
 Ask David answers recruiters' and hiring managers' questions about my experience, projects and skills, any time of day. It answers **only** from notes I wrote and approved, cites where each answer came from, and says "I don't have that in my notes" instead of guessing.
 
@@ -47,7 +47,7 @@ RAG means **retrieval augmented generation**: search first, then write the answe
 | Personal data | The notes contain no address, phone, salary, visa or family details; contact is email and LinkedIn only |
 | Runaway cost | 10 messages a minute and 50 a day per IP, 1,000 characters per message, 20 turns per chat, 5 agent steps, 800 output tokens, model allowlist |
 | Logs | Status codes and timings only: never questions, answers or IP addresses (rate-limit keys are hashed) |
-| Browser attacks | Nonce-based Content-Security-Policy, HSTS, nosniff, strict referrer and permissions policies; only my portfolio may embed it |
+| Browser attacks | Nonce-based Content-Security-Policy, HSTS, nosniff, strict referrer and permissions policies; only my portfolio may embed it. Mozilla HTTP Observatory: **A+ (140, 12/12)** |
 
 ## Eval results
 
