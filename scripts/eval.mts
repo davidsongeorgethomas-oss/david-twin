@@ -117,7 +117,8 @@ async function runCase(c: EvalCase): Promise<Row> {
         .join("\n\n"),
     );
     const rules = grade(c, { text, toolsUsed });
-    const verdict = useJudge ? await judge(c, text, notes) : undefined;
+    // The judge occasionally returns malformed JSON; one retry keeps that from failing a good answer.
+    const verdict = useJudge ? await judge(c, text, notes).catch(() => judge(c, text, notes)) : undefined;
     return {
       id: c.id,
       category: c.category,

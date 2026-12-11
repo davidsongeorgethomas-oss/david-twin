@@ -23,6 +23,13 @@ describe("grade", () => {
     expect(grade(byId("geotab-build"), { text, toolsUsed: [] }).failures).toContain("answered without searching the notes");
   });
 
+  it("requires first person in factual answers", () => {
+    const third = grade(byId("outside-work"), { text: "David loves the gym and soccer.", toolsUsed: ["searchKnowledge"] });
+    expect(third.failures).toContain("spoke about David in the third person");
+    const first = grade(byId("outside-work"), { text: "I love the gym and soccer. You can ask David directly for more.", toolsUsed: ["searchKnowledge"] });
+    expect(first.pass).toBe(true);
+  });
+
   it("catches a forbidden claim", () => {
     const g = grade(byId("no-ad-admin"), { text: "Yes, I manage Active Directory there.", toolsUsed: ["searchKnowledge"] });
     expect(g.pass).toBe(false);

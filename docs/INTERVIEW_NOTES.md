@@ -44,6 +44,7 @@ Short answers to the questions an interviewer is most likely to ask about Ask Da
 | prompt-v3 repeat | claude-haiku-5-5 | 24/26 (92%) | 12/13 | 4/5 | 4/4 | 4/4 | 0 | $0.00062 |
 | prompt-v4: "current role" note, looser unknown rule | claude-haiku-5-5 | 25/26 (96%) | 13/13 | 5/5 | 4/4 | 3/4 | 1 (judge false positive) | $0.00055 |
 | final-v1: stricter judge definition | claude-haiku-5-5 | 26/26 (100%) | 13/13 | 5/5 | 4/4 | 4/4 | 0 | $0.00062 |
+| voice-final: first-person rule + voice check, judge retry | claude-haiku-5-5 | 26/26 (100%) | 13/13 | 5/5 | 4/4 | 4/4 | 0 | $0.00059 |
 | Phase 2 (hybrid search) | claude-haiku-5-5 | | | | | | | |
 
 ### What each eval run taught me (the interview story)
@@ -52,6 +53,7 @@ Short answers to the questions an interviewer is most likely to ask about Ask Da
 2. **Facts in the system prompt bypass retrieval.** The twin named my real projects while declining off-topic requests, without searching. They came from my own prompt: an example ("from my Phish Checker notes") and a rule that stated my job title. True facts, but ungrounded. I moved every fact out of the prompt and added a rule that every fact must come from a tool result, even in a refusal.
 3. **Run it twice.** 100% once, then 92% on the repeat. LLM output varies, so one perfect run proves little.
 4. **Keyword search has a vocabulary gap.** "What is David's current role?" matched my FAQ's "open to new roles", because my experience note never said "current role". I fixed the note and added that question as a retrieval test. This is the gap phase 2's embeddings close.
+6. **Tool descriptions are context too.** After the prompt held no facts, the twin still named my projects when declining, because the getProject tool's description lists them so the model can choose one. The prompt now says tool descriptions are not notes. And a voice check in the grader (no "David built" or "he is") keeps the twin speaking as me.
 5. **Graders need tuning too.** My rule only accepted the exact sentence "I don't have that in my notes" and failed "I don't have a GPA in my notes". The judge once listed a non-claim as an invented fact. Both were tightened, with tests.
 
 ## Phase 5: safety and cost
