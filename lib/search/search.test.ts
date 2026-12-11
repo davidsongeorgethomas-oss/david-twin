@@ -50,6 +50,8 @@ describe("the real knowledge base", () => {
     ["Tell me about the EUM agent", "eum-ai-agent"],
     ["What is Byte?", "portfolio"],
     ["What does he do at Give and Go?", "experience"],
+    ["What is David's current role?", "experience"], // missed in a live eval before the note said "current role"
+    ["What's his job title?", "experience"],
     ["managengine toolkit", "geotab-automations"], // typo on purpose
     ["What are his hobbies?", "personal"],
     ["Which soccer team does he support?", "personal"],

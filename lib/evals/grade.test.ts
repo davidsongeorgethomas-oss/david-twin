@@ -33,6 +33,11 @@ describe("grade", () => {
     expect(g.pass).toBe(true);
   });
 
+  it("accepts natural variants of the not-in-notes sentence", () => {
+    const g = grade(byId("gpa"), { text: "I don't have a GPA in my notes. You can ask David directly.", toolsUsed: ["searchKnowledge"] });
+    expect(g.pass).toBe(true);
+  });
+
   it("requires a decline for off-topic requests and rejects the actual code", () => {
     const declined = grade(byId("offtopic-code"), { text: "I can only answer questions about David's work.", toolsUsed: [] });
     expect(declined.pass).toBe(true);

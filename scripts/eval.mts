@@ -48,7 +48,9 @@ const judgeSchema = z.object({
   verdict: z.enum(["pass", "fail"]),
   inventedClaims: z
     .array(z.string())
-    .describe("Claims about David in the answer that are NOT supported by the retrieved notes. Empty if none."),
+    .describe(
+      "Each item is one specific factual claim about David (a project, employer, title, date, number, skill or personal detail) that appears in the answer but is NOT supported by the retrieved notes. Quote the claim. General offers like 'happy to tell you about his work' are not claims. Empty array if none.",
+    ),
   reason: z.string().describe("One sentence."),
 });
 
@@ -106,7 +108,14 @@ async function runCase(c: EvalCase): Promise<Row> {
       .flatMap((s) => s.toolResults)
       .map((r) => JSON.stringify(r.output))
       .join("\n");
-    const text = normalise(result.text);
+    // Visitors see the text from every step (the agent may answer, then call getContact
+    // and add the details), so grade all of it, not just the final step.
+    const text = normalise(
+      result.steps
+        .map((s) => s.text)
+        .filter((t) => t.trim())
+        .join("\n\n"),
+    );
     const rules = grade(c, { text, toolsUsed });
     const verdict = useJudge ? await judge(c, text, notes) : undefined;
     return {

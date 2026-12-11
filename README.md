@@ -55,7 +55,8 @@ RAG means **retrieval augmented generation**: search first, then write the answe
 
 | Run | Score | Invented facts |
 |---|---|---|
-| Phase 1: keyword search (BM25) | *pending first live run* | |
+| First live run | 23/26 (88%) | 2 |
+| After eval-driven fixes (keyword search, BM25) | **26/26 (100%)** (92% to 100% across repeat runs) | **0** |
 | Phase 2: hybrid search (BM25 + embeddings) | *planned* | |
 
 ## Run it locally

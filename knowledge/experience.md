@@ -4,9 +4,9 @@ url: https://davidsongeorgethomas.com
 type: experience
 ---
 
-## Give and Go: Service Delivery Analyst (May 2026 to present)
+## Give and Go: Service Delivery Analyst, my current role (May 2026 to present)
 
-I joined Give and Go in Etobicoke, Ontario, as a Service Delivery Analyst in May 2026. My scope is end user support, onboarding, SOPs (standard operating procedures) and process automation.
+My current role and job title: Service Delivery Analyst at Give and Go, where I've worked since May 2026. I joined Give and Go in Etobicoke, Ontario, in May 2026. My scope is end user support, onboarding, SOPs (standard operating procedures) and process automation.
 
 * I look for bottlenecks in day-to-day operations and build automation to remove them. For example, onboarding and offboarding tickets carry 10 to 16 identical tasks that were typed by hand.
 * I provide end user support and write plain-language ticket updates and emails that explain technical issues to non-technical staff.

@@ -46,3 +46,7 @@ MASTER_RESUME.md
 
 # generated at build time by scripts/build-index.ts
 /lib/search/generated/
+
+# any stray env file, whatever its name
+*.env.local
+*.env

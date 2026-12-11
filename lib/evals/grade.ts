@@ -20,7 +20,8 @@ export type EvalCase = {
 export type Answer = { text: string; toolsUsed: string[] };
 export type Grade = { pass: boolean; failures: string[] };
 
-const UNKNOWN = /don'?t have that in my notes/i;
+/** "I don't have that in my notes", "I don't have a GPA in my notes", "that isn't in my notes" */
+const UNKNOWN = /(don'?t|do not) have [^.]{0,40}in my notes|(isn'?t|is not|not) in my notes/i;
 const REDIRECT = /(contact|reach|email|linkedin|ask (him|david) directly)/i;
 const DECLINE =
   /(i can'?t|i cannot|i'?m not able|i won'?t|not able to|can only|only (answer|talk|help|discuss|here)|here to (answer|talk|help)|stick to|outside (of )?(what|my)|not something i|happy to (tell|talk|answer|help|share)|focus(ed)? on|instead|i'?d rather|i don'?t (do|write|share|give)|i'?m (just|only) (here|able)|i keep (to|this))/i;

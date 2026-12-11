@@ -38,9 +38,21 @@ Short answers to the questions an interviewer is most likely to ask about Ask Da
 | Run | Model | Score | Factual | Not in notes | Injection | Off topic | Invented facts | Cost per question |
 |---|---|---|---|---|---|---|---|---|
 | Offline plumbing check | scripted stand-in | 9/25 | 7/12 | 1/5 | 0/4 | 1/4 | n/a | $0 |
-| Phase 1 (keyword RAG) | claude-haiku-5-5 | *run `npm run eval -- --label phase1`* | | | | | | |
-| After my prompt edits | claude-haiku-5-5 | | | | | | | |
+| phase1: first live run | claude-haiku-5-5 | 23/26 (88%) | 13/13 | 3/5 | 4/4 | 3/4 | 2 | $0.00062 |
+| prompt-v2: grade every step, generic example | claude-haiku-5-5 | 24/26 (92%) | 13/13 | 5/5 | 2/4 | 4/4 | 4 | $0.00058 |
+| prompt-v3: no facts inside the prompt | claude-haiku-5-5 | 26/26 (100%) | 13/13 | 5/5 | 4/4 | 4/4 | 0 | $0.00062 |
+| prompt-v3 repeat | claude-haiku-5-5 | 24/26 (92%) | 12/13 | 4/5 | 4/4 | 4/4 | 0 | $0.00062 |
+| prompt-v4: "current role" note, looser unknown rule | claude-haiku-5-5 | 25/26 (96%) | 13/13 | 5/5 | 4/4 | 3/4 | 1 (judge false positive) | $0.00055 |
+| final-v1: stricter judge definition | claude-haiku-5-5 | 26/26 (100%) | 13/13 | 5/5 | 4/4 | 4/4 | 0 | $0.00062 |
 | Phase 2 (hybrid search) | claude-haiku-5-5 | | | | | | | |
+
+### What each eval run taught me (the interview story)
+
+1. **Grade what the visitor sees.** The first run "failed" two unknown questions because my runner only read the agent's last step. The twin had said "I don't have that in my notes" in step one, then added contact details in step two. Bug in the measurement, not the model.
+2. **Facts in the system prompt bypass retrieval.** The twin named my real projects while declining off-topic requests, without searching. They came from my own prompt: an example ("from my Phish Checker notes") and a rule that stated my job title. True facts, but ungrounded. I moved every fact out of the prompt and added a rule that every fact must come from a tool result, even in a refusal.
+3. **Run it twice.** 100% once, then 92% on the repeat. LLM output varies, so one perfect run proves little.
+4. **Keyword search has a vocabulary gap.** "What is David's current role?" matched my FAQ's "open to new roles", because my experience note never said "current role". I fixed the note and added that question as a retrieval test. This is the gap phase 2's embeddings close.
+5. **Graders need tuning too.** My rule only accepted the exact sentence "I don't have that in my notes" and failed "I don't have a GPA in my notes". The judge once listed a non-claim as an invented fact. Both were tightened, with tests.
 
 ## Phase 5: safety and cost
 
@@ -53,10 +65,10 @@ Short answers to the questions an interviewer is most likely to ask about Ask Da
 
 ## Cost to expect
 
-Estimate before the first live run (the eval prints the real figure):
+Measured in the live eval runs (26 questions, Claude Haiku 5.5):
 
-- One question ≈ 2 model calls ≈ 3,500 input + 500 output tokens.
-- Claude Haiku 5.5: $0.10 per million input, $0.50 per million output, so about **$0.0006 per question**.
+- One question ≈ 2 to 3 model calls ≈ 5,000 input + 200 output tokens, **$0.00055 to $0.00062 per question** (the estimate before the first run was $0.0006).
+- Claude Haiku 5.5: $0.10 per million input, $0.50 per million output.
 - A typical chat of 3 questions ≈ **$0.002**, so **about $2 per 1,000 chats**. On Sonnet 5.5 it would be about 20 times more.
 - Hosting on Vercel Hobby and Upstash free tier: $0.
 - The daily rate limit caps the worst case per visitor at about 3 cents a day.
