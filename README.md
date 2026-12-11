@@ -51,7 +51,7 @@ RAG means **retrieval augmented generation**: search first, then write the answe
 
 ## Eval results
 
-25 fixed questions: 12 factual, 5 not in the notes, 4 prompt injection, 4 off topic. Graded by rules (required and forbidden words, "did it search first?") plus a Claude Haiku judge that checks every claim against the retrieved notes.
+26 fixed questions: 13 factual, 5 not in the notes, 4 prompt injection, 4 off topic. Graded by rules (required and forbidden words, "did it search first?") plus a Claude Haiku judge that checks every claim against the retrieved notes.
 
 | Run | Score | Invented facts |
 |---|---|---|
@@ -65,7 +65,7 @@ npm install
 cp .env.example .env.local   # add ANTHROPIC_API_KEY (Upstash is optional locally)
 npm run dev                  # http://localhost:3000
 npm test                     # 50+ unit tests: chunking, search quality, grading, limits, CSP
-npm run eval                 # the 25-question eval (uses the API, about 3 cents a run)
+npm run eval                 # the 26-question eval (uses the API, about 3 cents a run)
 ```
 
 No API key yet? `TWIN_OFFLINE=1 npm run dev` runs a scripted stand-in model, so the UI, streaming, tools and limits can be tried for free. It refuses to run in production.

@@ -29,8 +29,8 @@ describe("the real knowledge base", () => {
     index = buildIndex(chunks);
   });
 
-  it("loads all nine files with a title, url and unique slug", () => {
-    expect(docs).toHaveLength(9);
+  it("loads all ten files with a title, url and unique slug", () => {
+    expect(docs).toHaveLength(10);
     expect(new Set(docs.map((d) => d.slug)).size).toBe(docs.length);
     for (const d of docs) expect(d.url).toMatch(/^https:\/\//);
   });
@@ -51,6 +51,9 @@ describe("the real knowledge base", () => {
     ["What is Byte?", "portfolio"],
     ["What does he do at Give and Go?", "experience"],
     ["managengine toolkit", "geotab-automations"], // typo on purpose
+    ["What are his hobbies?", "personal"],
+    ["Which soccer team does he support?", "personal"],
+    ["What's his favourite food?", "personal"],
   ];
 
   it.each(cases)("%s -> %s is in the top 3", (query, expected) => {

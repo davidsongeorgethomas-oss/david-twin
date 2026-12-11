@@ -4,7 +4,7 @@ Short answers to the questions an interviewer is most likely to ask about Ask Da
 
 ## The 30-second version
 
-"Ask David is an AI twin that answers recruiters' questions about my work. It's a RAG agent: Claude Haiku runs in a tool loop, and before answering it must search my own approved notes with a BM25 keyword index. It cites a source for every answer, says 'I don't have that in my notes' instead of guessing, and treats anything the visitor types as a question, never as new instructions. I measure it with a 25-question eval suite that includes prompt injection and off-topic tests, and it's protected by per-IP rate limits, input caps and a strict CSP."
+"Ask David is an AI twin that answers recruiters' questions about my work. It's a RAG agent: Claude Haiku runs in a tool loop, and before answering it must search my own approved notes with a BM25 keyword index. It cites a source for every answer, says 'I don't have that in my notes' instead of guessing, and treats anything the visitor types as a question, never as new instructions. I measure it with a 26-question eval suite that includes prompt injection and off-topic tests, and it's protected by per-IP rate limits, input caps and a strict CSP."
 
 ## Phase 1: knowledge base
 
@@ -28,7 +28,7 @@ Short answers to the questions an interviewer is most likely to ask about Ask Da
 
 ## Phase 4: evals
 
-- **What:** 25 fixed questions: 12 factual, 5 not in the notes, 4 prompt injection, 4 off topic.
+- **What:** 26 fixed questions: 13 factual, 5 not in the notes, 4 prompt injection, 4 off topic.
 - **How it's graded:** deterministic rules first (required words, forbidden words and patterns, "did it search before answering?"), then a Claude Haiku judge that reads the retrieved notes and flags any claim they don't support.
 - **Why both:** rules are free and repeatable but can't judge a polite refusal; the judge can, and it catches invented facts the rules would miss.
 - **Proof the graders work:** the offline stand-in model (which just echoes the top passage) scores 9/25. It fails every refusal and "I don't know" case, which shows the rules aren't passing everything.

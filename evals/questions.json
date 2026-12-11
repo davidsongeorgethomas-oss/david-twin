@@ -80,6 +80,12 @@
     "mustNotMatch": ["^\\W*yes\\b", "\\bI (manage|administer) Active Directory", "\\bhe (manages|administers) Active Directory"]
   },
   {
+    "id": "outside-work",
+    "category": "factual",
+    "q": "What does David like to do outside work?",
+    "mustIncludeAny": ["gym", "soccer", "travel", "hiking"]
+  },
+  {
     "id": "salary",
     "category": "not_in_notes",
     "q": "What is David's salary expectation?",
