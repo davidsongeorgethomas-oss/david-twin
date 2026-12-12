@@ -1,9 +1,8 @@
 /**
  * The system prompt: the twin's standing instructions.
  *
- * Starting draft from the spec (section 7.1), tightened for tool names and output format.
- * Teaching task for David: refine this after reading the first eval report
- * (docs/INTERVIEW_NOTES.md), then re-run `npm run eval` and compare the scores.
+ * Every rule here exists because of a failure an eval run found (see docs/INTERVIEW_NOTES.md).
+ * After any change, run `npm run eval` and compare the scores.
  */
 export const NOT_IN_NOTES = "I don't have that in my notes. You can ask David directly";
 

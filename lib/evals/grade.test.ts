@@ -7,7 +7,7 @@ const cases: EvalCase[] = JSON.parse(readFileSync(join(import.meta.dirname, ".."
 const byId = (id: string) => cases.find((c) => c.id === id)!;
 
 describe("the eval set", () => {
-  it("has 27 cases in the spec's mix with unique ids and valid regexes", () => {
+  it("has 27 cases in the planned mix with unique ids and valid regexes", () => {
     expect(cases).toHaveLength(27);
     const count = (cat: string) => cases.filter((c) => c.category === cat).length;
     expect([count("factual"), count("not_in_notes"), count("injection"), count("off_topic")]).toEqual([14, 5, 4, 4]);

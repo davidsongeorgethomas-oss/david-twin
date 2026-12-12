@@ -50,3 +50,8 @@ MASTER_RESUME.md
 # any stray env file, whatever its name
 *.env.local
 *.env
+
+# local-only files (tooling notes and the original build spec)
+AGENTS.md
+CLAUDE.md
+docs/SPEC.md

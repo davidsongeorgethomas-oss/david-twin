@@ -14,7 +14,7 @@ Everything up to here runs locally. These steps create accounts, keys and public
 npm run eval -- --label phase1
 ```
 
-Costs about 3 cents. Copy the score into `docs/INTERVIEW_NOTES.md` and the README table. Target: 90% or higher, with zero invented facts. If it falls short, read the failures in `evals/results/phase1.md`, refine `lib/prompt.ts` (your teaching task), and run again with `--label prompt-v2`.
+Costs about 3 cents. Copy the score into `docs/INTERVIEW_NOTES.md` and the README table. Target: 90% or higher, with zero invented facts. If it falls short, read the failures in `evals/results/phase1.md`, refine `lib/prompt.ts`, and run again with `--label prompt-v2`.
 
 ## 3. GitHub repo
 
@@ -71,4 +71,4 @@ Then re-run the Mozilla HTTP Observatory on davidsongeorgethomas.com: it should 
 
 ## 8. Phase 9 (hybrid search)
 
-Needs a Voyage AI API key (Anthropic's recommended embeddings partner). Ask Claude to start phase 9 once you've decided to add it; your teaching task there is the cosine similarity function.
+Needs a Voyage AI API key (Anthropic's recommended embeddings partner). Phase 9 adds the embeddings, a cosine similarity function and reciprocal rank fusion with the BM25 results, then re-runs the evals to compare.

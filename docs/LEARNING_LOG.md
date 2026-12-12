@@ -171,10 +171,10 @@ Fonts are self-hosted, icons are inline SVG, and there are no external scripts o
 
 ---
 
-## Making it feel human instead of "AI generated"
+## Making the chat feel personal
 
-### Why the first design read as AI-made
-It followed the default AI-chat template: a robot avatar on every answer, accent-tinted bubbles, dashed pill buttons, monospace chips, a keyboard-shortcut hint, and long, bright paragraphs with "(from my notes)" tags in the middle of sentences. None of those is wrong on its own; together they say "chatbot", not "person".
+### What the first design got wrong
+It looked like a generic chatbot: a robot avatar on every answer, accent-tinted bubbles, dashed pill buttons, monospace chips, a keyboard-shortcut hint, and long, bright paragraphs with "(from my notes)" tags in the middle of sentences. None of those is wrong on its own; together they say "chatbot", not "person".
 
 ### What changed
 - **A real face.** My photo replaces the robot, in the header and beside each answer. The twin speaks for a real person, so it should look like one.
