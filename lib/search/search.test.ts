@@ -29,8 +29,8 @@ describe("the real knowledge base", () => {
     index = buildIndex(chunks);
   });
 
-  it("loads all ten files with a title, url and unique slug", () => {
-    expect(docs).toHaveLength(10);
+  it("loads all eleven files with a title, url and unique slug", () => {
+    expect(docs).toHaveLength(11);
     expect(new Set(docs.map((d) => d.slug)).size).toBe(docs.length);
     for (const d of docs) expect(d.url).toMatch(/^https:\/\//);
   });
@@ -54,6 +54,8 @@ describe("the real knowledge base", () => {
     ["What's his job title?", "experience"],
     ["managengine toolkit", "geotab-automations"], // typo on purpose
     ["What are his hobbies?", "personal"],
+    ["How is this AI twin built?", "ask-david"],
+    ["How do you test the twin's answers?", "ask-david"],
     ["Which soccer team does he support?", "personal"],
     ["What's his favourite food?", "personal"],
   ];

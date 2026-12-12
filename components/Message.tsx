@@ -18,9 +18,18 @@ function linkify(text: string): ReactNode[] {
   });
 }
 
-/** Minimal formatting for plain-text answers: paragraphs and "- " lists, with **bold** removed. */
+/** **bold** becomes <strong>; links inside it still work. */
+function inline(text: string): ReactNode[] {
+  return text
+    .split(/\*\*(.+?)\*\*/g)
+    .map((piece, i) =>
+      i % 2 === 1 ? <strong key={i}>{linkify(piece)}</strong> : <Fragment key={i}>{linkify(piece)}</Fragment>,
+    );
+}
+
+/** Minimal formatting for plain-text answers: paragraphs, "- " lists and **bold**. */
 function Formatted({ text, caret }: { text: string; caret?: boolean }) {
-  const blocks = text.replace(/\*\*(.+?)\*\*/g, "$1").trim().split(/\n{2,}/);
+  const blocks = text.trim().split(/\n{2,}/);
   return (
     <>
       {blocks.map((block, i) => {
@@ -31,7 +40,7 @@ function Formatted({ text, caret }: { text: string; caret?: boolean }) {
             <ul key={i}>
               {lines.map((l, j) => (
                 <li key={j}>
-                  {linkify(l.replace(/^\s*[-*•]\s+/, ""))}
+                  {inline(l.replace(/^\s*[-*•]\s+/, ""))}
                   {j === lines.length - 1 && tail}
                 </li>
               ))}
@@ -40,7 +49,7 @@ function Formatted({ text, caret }: { text: string; caret?: boolean }) {
         }
         return (
           <p key={i}>
-            {linkify(block)}
+            {inline(block)}
             {tail}
           </p>
         );

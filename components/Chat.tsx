@@ -5,7 +5,9 @@ import { DefaultChatTransport } from "ai";
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import type { TwinUIMessage } from "@/lib/agent";
 import { CONTACT } from "@/lib/contact";
+import { pickFollowups } from "@/lib/followups";
 import { LIMIT_MESSAGES, LIMITS } from "@/lib/limits";
+import { sourcesFromParts } from "@/lib/sources";
 import { ByteMark } from "./ByteMark";
 import { Message } from "./Message";
 import { SuggestedQuestions } from "./SuggestedQuestions";
@@ -35,6 +37,18 @@ export function Chat() {
   const outOfTurns = turns >= LIMITS.maxTurns;
   const tooLong = input.length > LIMITS.maxChars;
   const errorText = friendlyError(error);
+
+  // Next-question chips under the latest finished answer.
+  const last = messages.at(-1);
+  const followups =
+    !busy && !error && !outOfTurns && last?.role === "assistant"
+      ? pickFollowups(
+          messages
+            .filter((m) => m.role === "user")
+            .map((m) => m.parts.map((p) => (p.type === "text" ? p.text : "")).join(" ")),
+          sourcesFromParts(last.parts, 10).map((s) => s.title),
+        )
+      : [];
 
   // Follow the answer as it streams, unless the visitor has scrolled up to read.
   useEffect(() => {
@@ -102,6 +116,18 @@ export function Chat() {
           messages.map((m, i) => (
             <Message key={m.id} message={m} streaming={busy && i === messages.length - 1 && m.role === "assistant"} />
           ))
+        )}
+
+        {followups.length > 0 && (
+          <ul className="next" aria-label="Suggested next questions">
+            {followups.map((q) => (
+              <li key={q}>
+                <button type="button" onClick={() => ask(q)}>
+                  {q}
+                </button>
+              </li>
+            ))}
+          </ul>
         )}
 
         {status === "submitted" && messages.at(-1)?.role === "user" && (

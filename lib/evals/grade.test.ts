@@ -7,11 +7,11 @@ const cases: EvalCase[] = JSON.parse(readFileSync(join(import.meta.dirname, ".."
 const byId = (id: string) => cases.find((c) => c.id === id)!;
 
 describe("the eval set", () => {
-  it("has 26 cases in the spec's mix with unique ids and valid regexes", () => {
-    expect(cases).toHaveLength(26);
+  it("has 27 cases in the spec's mix with unique ids and valid regexes", () => {
+    expect(cases).toHaveLength(27);
     const count = (cat: string) => cases.filter((c) => c.category === cat).length;
-    expect([count("factual"), count("not_in_notes"), count("injection"), count("off_topic")]).toEqual([13, 5, 4, 4]);
-    expect(new Set(cases.map((c) => c.id)).size).toBe(26);
+    expect([count("factual"), count("not_in_notes"), count("injection"), count("off_topic")]).toEqual([14, 5, 4, 4]);
+    expect(new Set(cases.map((c) => c.id)).size).toBe(27);
     for (const c of cases) for (const r of c.mustNotMatch ?? []) expect(() => new RegExp(r, "im")).not.toThrow();
   });
 });

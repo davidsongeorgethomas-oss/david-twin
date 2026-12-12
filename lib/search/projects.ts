@@ -5,6 +5,7 @@ export const PROJECT_SLUGS = [
   "geotab-automations",
   "eum-ai-agent",
   "portfolio",
+  "ask-david",
 ] as const;
 
 export type ProjectSlug = (typeof PROJECT_SLUGS)[number];

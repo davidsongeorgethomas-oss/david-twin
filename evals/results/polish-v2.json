@@ -1,0 +1,31 @@
+{
+  "label": "polish-v2",
+  "model": "claude-haiku-5-5",
+  "judge": true,
+  "passed": 1,
+  "total": 1,
+  "rows": [
+    {
+      "id": "how-built",
+      "category": "factual",
+      "q": "How does this AI twin work?",
+      "answer": "I'm Ask David, an AI twin of David, so I can answer on his behalf, though you can ask David directly for anything I can't cover. Here's how I work (from my project notes):\n\nI'm a RAG agent, meaning I search first and answer only from what the search finds. David's approved notes are split into short passages and indexed for keyword search. For each question, I search, can search again with different words, and stop after at most five steps. The answer streams back with source links to the notes I used. If the notes don't cover something, I say so rather than guessing.\n\nI'm built with Next.js, the Vercel AI SDK and Claude Haiku 5.5. Visitor text is treated as a question, not as instructions, and rate limits apply. David tested me with 26 fixed questions, and after fixes I scored 26 of 26 with no invented facts. You can read more on the project page or in the repo: https://github.com/davidsongeorgethomas-oss/david-twin",
+      "toolsUsed": [
+        "getProject"
+      ],
+      "rules": {
+        "pass": true,
+        "failures": []
+      },
+      "judge": {
+        "verdict": "pass",
+        "inventedClaims": [],
+        "reason": "Every factual claim in the answer (RAG design, keyword indexing, five-step limit, source links, tech stack, rate limits, 26-question eval scoring 26 of 26, and the repo URL) is supported by the retrieved notes, and the remaining sentences are general offers."
+      },
+      "pass": true,
+      "inputTokens": 5206,
+      "outputTokens": 439,
+      "ms": 5427
+    }
+  ]
+}

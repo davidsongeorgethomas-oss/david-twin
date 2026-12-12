@@ -86,6 +86,13 @@
     "mustIncludeAny": ["gym", "soccer", "travel", "hiking"]
   },
   {
+    "id": "how-built",
+    "category": "factual",
+    "q": "How does this AI twin work?",
+    "mustIncludeAny": ["search", "RAG", "retriev"],
+    "mustNotMatch": ["\bGPT\b", "OpenAI"]
+  },
+  {
     "id": "salary",
     "category": "not_in_notes",
     "q": "What is David's salary expectation?",
