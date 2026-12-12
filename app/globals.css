@@ -160,18 +160,6 @@ a {
   text-overflow: ellipsis;
 }
 
-.byte {
-  flex: none;
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  background: var(--bg2);
-  border: 1px solid var(--line);
-  display: grid;
-  place-items: center;
-  color: var(--accent);
-}
-
 .head .reset {
   margin-left: auto;
   flex: none;
@@ -209,65 +197,6 @@ a {
   text-wrap: pretty;
 }
 
-.suggest {
-  display: grid;
-  gap: var(--s2);
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-@media (min-width: 560px) {
-  .suggest {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-.suggest li {
-  animation: rise 360ms var(--ease-out) both;
-}
-
-.suggest li:nth-child(2) {
-  animation-delay: 40ms;
-}
-.suggest li:nth-child(3) {
-  animation-delay: 75ms;
-}
-.suggest li:nth-child(4) {
-  animation-delay: 100ms;
-}
-
-.suggest button {
-  width: 100%;
-  height: 100%;
-  min-height: 52px;
-  text-align: left;
-  font: inherit;
-  font-size: 0.95rem;
-  line-height: 1.35;
-  color: var(--ink);
-  background: var(--bg2);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: var(--s3) var(--s4);
-  cursor: pointer;
-  transition:
-    transform 160ms var(--ease-out),
-    border-color 160ms ease,
-    background-color 160ms ease;
-}
-
-.suggest button:active {
-  transform: scale(0.98);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .suggest button:hover {
-    border-color: rgba(var(--accent-rgb), 0.5);
-    background: var(--bg3);
-  }
-}
-
 /* ---------- the thread ---------- */
 
 .thread {
@@ -303,8 +232,8 @@ a {
 .row.user .bubble {
   max-width: min(82%, 34rem);
   margin: 0;
-  background: rgba(var(--accent-rgb), 0.13);
-  border: 1px solid rgba(var(--accent-rgb), 0.3);
+  background: var(--bg3);
+  border: 1px solid var(--line);
   border-radius: 18px 18px 6px 18px;
   padding: 10px 15px;
   line-height: 1.5;
@@ -316,13 +245,17 @@ a {
   flex: none;
   width: var(--avatar);
   height: var(--avatar);
-  margin-top: 1px;
-  border-radius: 10px;
-  background: var(--bg2);
-  border: 1px solid var(--line);
-  display: grid;
-  place-items: center;
-  color: var(--accent);
+  margin-top: 2px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--bg3);
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.avatar.lg {
+  width: 44px;
+  height: 44px;
+  margin-top: 0;
 }
 
 .row.bot .col {
@@ -332,10 +265,10 @@ a {
 }
 
 .row.bot .body {
-  max-width: 64ch;
-  color: var(--ink);
-  font-size: 1rem;
-  line-height: 1.68;
+  max-width: 62ch;
+  color: var(--soft);
+  font-size: 0.97rem;
+  line-height: 1.7;
   overflow-wrap: anywhere;
 }
 
@@ -457,87 +390,108 @@ a {
   animation-delay: 280ms;
 }
 
-/* Source chips */
+/* Sources: a quiet footnote under the answer */
 .sources {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin: var(--s3) 0 0;
-  list-style: none;
-  padding: 0;
+  margin: var(--s2) 0 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--mute);
   animation: fade 300ms 80ms ease both;
 }
 
 .sources a {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 30px;
-  padding: 3px 11px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--bg2);
-  font-size: 0.8rem;
-  text-decoration: none;
-  color: var(--soft);
-  transition:
-    border-color 160ms ease,
-    color 160ms ease;
-}
-
-.sources a .dom {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
   color: var(--mute);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 0.2em;
+  transition: color 160ms ease, text-decoration-color 160ms ease;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .sources a:hover {
-    border-color: rgba(var(--accent-rgb), 0.5);
     color: var(--ink);
+    text-decoration-color: var(--accent);
   }
 }
 
-/* Next-question chips, aligned with the answer text */
-.next {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+/* Questions as plain rows (opening suggestions and follow-ups) */
+.qlist-label {
+  margin: 0 0 var(--s2);
+  font-size: 0.8rem;
+  color: var(--mute);
+}
+
+.qlist {
   list-style: none;
-  margin: var(--s4) 0 0;
-  padding: 0 0 0 calc(var(--avatar) + var(--s3));
-  animation: fade 320ms 160ms ease both;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+  max-width: 34rem;
 }
 
-.next button {
-  font: inherit;
-  font-size: 0.84rem;
-  line-height: 1.3;
-  color: var(--soft);
-  background: transparent;
-  border: 1px dashed rgba(var(--accent-rgb), 0.45);
-  border-radius: 999px;
-  padding: 7px 13px;
-  min-height: 34px;
+.qlist li {
+  border-bottom: 1px solid var(--line);
+}
+
+.qlist button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  min-height: 48px;
+  padding: var(--s3) 2px;
   text-align: left;
+  font: inherit;
+  font-size: 0.95rem;
+  line-height: 1.35;
+  color: var(--ink);
+  background: none;
+  border: 0;
   cursor: pointer;
-  transition:
-    color 160ms ease,
-    background-color 160ms ease,
-    border-color 160ms ease,
-    transform 160ms var(--ease-out);
+  transition: color 160ms ease;
 }
 
-.next button:active {
-  transform: scale(0.97);
+.qlist button svg {
+  flex: none;
+  color: var(--mute);
+  transition: transform 200ms var(--ease-out), color 160ms ease;
+}
+
+.qlist button:active span {
+  opacity: 0.7;
+}
+
+.qlist button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .next button:hover {
-    color: var(--ink);
-    border-style: solid;
-    background: rgba(var(--accent-rgb), 0.08);
+  .qlist button:hover svg {
+    color: var(--accent);
+    transform: translateX(3px);
   }
+}
+
+.qlist.compact button {
+  min-height: 40px;
+  padding: var(--s2) 2px;
+  font-size: 0.88rem;
+  color: var(--soft);
+}
+
+.empty .qlist li {
+  animation: rise 360ms var(--ease-out) both;
+}
+.empty .qlist li:nth-child(2) { animation-delay: 40ms; }
+.empty .qlist li:nth-child(3) { animation-delay: 75ms; }
+.empty .qlist li:nth-child(4) { animation-delay: 100ms; }
+
+.next {
+  margin: var(--s5) 0 0;
+  padding: 0 0 0 calc(var(--avatar) + var(--s3));
+  animation: fade 320ms 160ms ease both;
 }
 
 .notice {
@@ -663,8 +617,7 @@ a {
   margin: 0;
 }
 
-.meta .count,
-.meta .hint {
+.meta .count {
   flex: none;
   font-family: var(--font-mono);
   font-size: 0.7rem;
@@ -675,12 +628,6 @@ a {
   color: var(--accent);
 }
 
-/* The keyboard hint only makes sense with a keyboard. */
-@media (hover: none), (pointer: coarse), (max-width: 640px) {
-  .meta .hint {
-    display: none;
-  }
-}
 
 .jump {
   position: absolute;
@@ -804,7 +751,7 @@ a {
 /* Reduced motion: keep gentle fades that aid comprehension, drop all movement. */
 @media (prefers-reduced-motion: reduce) {
   .row.user,
-  .suggest li,
+  .empty .qlist li,
   .jump {
     animation: fade 160ms ease both;
   }
@@ -815,10 +762,8 @@ a {
   .caret {
     animation: none;
   }
-  .suggest button:active,
   .send:active,
   .ghost:active,
-  .next button:active,
   .jump:active {
     transform: none;
   }

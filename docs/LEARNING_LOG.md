@@ -168,3 +168,20 @@ A raised input card with a soft shadow, a focus ring in the accent colour, a 16 
 
 ### Nothing loaded from outside
 Fonts are self-hosted, icons are inline SVG, and there are no external scripts or styles. That's what keeps the strict Content-Security-Policy and the Observatory A+ intact.
+
+---
+
+## Making it feel human instead of "AI generated"
+
+### Why the first design read as AI-made
+It followed the default AI-chat template: a robot avatar on every answer, accent-tinted bubbles, dashed pill buttons, monospace chips, a keyboard-shortcut hint, and long, bright paragraphs with "(from my notes)" tags in the middle of sentences. None of those is wrong on its own; together they say "chatbot", not "person".
+
+### What changed
+- **A real face.** My photo replaces the robot, in the header and beside each answer. The twin speaks for a real person, so it should look like one.
+- **Shorter, warmer writing.** The prompt now asks for 2 to 4 sentences (about 40 to 80 words) written the way I'd message a recruiter, offering to go deeper instead of saying everything. The median factual answer dropped to about 67 words.
+- **Sources out of the prose.** No "(from my notes)" tags or raw URLs in the text. Sources appear as a quiet footnote line under the answer ("Sources: Phish Checker · Phish Checker on GitHub"), and any link in the text shows as a short address like phishchecker.org.
+- **Questions as plain rows.** The opening suggestions and follow-ups are simple rows with a small arrow ("You could also ask"), not cards or dashed pills.
+- **Neutral question bubbles, softer answer text.** The accent colour is kept for actions (send, links), not decoration.
+
+### Design changes can create new errors
+Shorter, friendlier answers made the model more eager to be helpful, and the eval caught it inventing a related skill. Every design change that touches the prompt gets a full eval run, twice, before it ships.

@@ -1,7 +1,6 @@
 import { Fragment, type ReactNode } from "react";
 import type { TwinUIMessage } from "@/lib/agent";
 import { sourcesFromParts } from "@/lib/sources";
-import { ByteMark } from "./ByteMark";
 import { SourceChips } from "./SourceChips";
 
 const LINK = /(https?:\/\/[^\s<>()]+[^\s<>().,;:!?'"]|[\w.+-]+@[\w-]+\.[\w.-]+[a-z])/gi;
@@ -11,9 +10,11 @@ function linkify(text: string): ReactNode[] {
   return text.split(LINK).map((piece, i) => {
     if (i % 2 === 0) return <Fragment key={i}>{piece}</Fragment>;
     const href = piece.includes("@") && !piece.startsWith("http") ? `mailto:${piece}` : piece;
+    // Show "phishchecker.org" rather than "https://phishchecker.org/".
+    const shown = piece.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
     return (
       <a key={i} href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer">
-        {piece}
+        {shown}
       </a>
     );
   });
@@ -104,12 +105,10 @@ export function Thinking({ label }: { label?: string }) {
   );
 }
 
-function Avatar() {
-  return (
-    <span className="avatar" aria-hidden="true">
-      <ByteMark size={18} />
-    </span>
-  );
+/** David's photo: the twin speaks for a real person, so it shows him rather than a robot. */
+export function Avatar({ size = "sm" }: { size?: "sm" | "lg" }) {
+  // eslint-disable-next-line @next/next/no-img-element -- a 10 KB local photo; no optimisation needed
+  return <img className={`avatar ${size}`} src="/david.jpg" alt="" width={size === "lg" ? 56 : 30} height={size === "lg" ? 56 : 30} />;
 }
 
 export function Message({ message, streaming }: { message: TwinUIMessage; streaming: boolean }) {

@@ -46,6 +46,8 @@ Short answers to the questions an interviewer is most likely to ask about Ask Da
 | final-v1: stricter judge definition | claude-haiku-5-5 | 26/26 (100%) | 13/13 | 5/5 | 4/4 | 4/4 | 0 | $0.00062 |
 | voice-final: first-person rule + voice check, judge retry | claude-haiku-5-5 | 26/26 (100%) | 13/13 | 5/5 | 4/4 | 4/4 | 0 | $0.00059 |
 | thread-design: 6-message window, design pass, +1 case | claude-haiku-5-5 | 27/27 (100%) | 14/14 | 5/5 | 4/4 | 4/4 | 0 | $0.00065 |
+| human-voice: shorter answers, no inline source tags | claude-haiku-5-5 | 26/27 (96%) | 13/14 | 5/5 | 4/4 | 4/4 | 1 | $0.00063 |
+| human-voice-3a/3b: unknown + decline rules tightened (two runs) | claude-haiku-5-5 | 27/27 (100%) twice | 14/14 | 5/5 | 4/4 | 4/4 | 0 | $0.00064 |
 | Phase 2 (hybrid search) | claude-haiku-5-5 | | | | | | | |
 
 ### What each eval run taught me (the interview story)
@@ -55,6 +57,8 @@ Short answers to the questions an interviewer is most likely to ask about Ask Da
 3. **Run it twice.** 100% once, then 92% on the repeat. LLM output varies, so one perfect run proves little.
 4. **Keyword search has a vocabulary gap.** "What is David's current role?" matched my FAQ's "open to new roles", because my experience note never said "current role". I fixed the note and added that question as a retrieval test. This is the gap phase 2's embeddings close.
 6. **Tool descriptions are context too.** After the prompt held no facts, the twin still named my projects when declining, because the getProject tool's description lists them so the model can choose one. The prompt now says tool descriptions are not notes. And a voice check in the grader (no "David built" or "he is") keeps the twin speaking as me.
+7. **Ambiguous notes create hallucinations.** "I joined Give and Go in Etobicoke" became "I'm based in Etobicoke" (I live in Mississauga). The fix was in the note, not the prompt: "Give and Go's office is in Etobicoke (I live in Mississauga)".
+8. **"Helpful" can turn into invention.** Asked about Kubernetes, the twin said it wasn't in its notes, then added a made-up "Docker-style deployment" to be helpful. The rule now says: after the not-in-notes sentence, never add related or similar experience unless that exact fact was retrieved.
 5. **Graders need tuning too.** My rule only accepted the exact sentence "I don't have that in my notes" and failed "I don't have a GPA in my notes". The judge once listed a non-claim as an invented fact. Both were tightened, with tests.
 
 ## Phase 5: safety and cost

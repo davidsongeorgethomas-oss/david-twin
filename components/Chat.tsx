@@ -8,9 +8,8 @@ import { CONTACT } from "@/lib/contact";
 import { pickFollowups } from "@/lib/followups";
 import { LIMIT_MESSAGES, LIMITS } from "@/lib/limits";
 import { sourcesFromParts } from "@/lib/sources";
-import { ByteMark } from "./ByteMark";
-import { Message, Thinking } from "./Message";
-import { SuggestedQuestions } from "./SuggestedQuestions";
+import { Avatar, Message, Thinking } from "./Message";
+import { QuestionList, SuggestedQuestions } from "./SuggestedQuestions";
 
 /** The API answers errors with { message }; anything else gets a calm generic line. */
 function friendlyError(error: Error | undefined): string | null {
@@ -111,12 +110,10 @@ export function Chat() {
   return (
     <div className="shell">
       <header className="head">
-        <div className="byte">
-          <ByteMark />
-        </div>
+        <Avatar size="lg" />
         <div>
           <h1>Ask David</h1>
-          <p>An AI twin of Davidson George Thomas</p>
+          <p>My AI twin. It answers from notes I wrote.</p>
         </div>
         {messages.length > 0 && (
           <button type="button" className="ghost reset" onClick={newChat}>
@@ -138,9 +135,10 @@ export function Chat() {
           <section className="empty" aria-labelledby="hello">
             <h2 id="hello">Hi, I&rsquo;m David&rsquo;s AI twin.</h2>
             <p>
-              Ask me about my work in IT and security automation, my projects like Phish Checker and Resume Studio, or
-              how to reach me. I answer only from notes David wrote and approved.
+              Ask me about my work, my projects or how to reach me. I only answer from notes David wrote himself, and
+              I&rsquo;ll tell you when something isn&rsquo;t in them.
             </p>
+            <p className="qlist-label">A few places to start</p>
             <SuggestedQuestions onPick={ask} disabled={busy} />
           </section>
         ) : (
@@ -150,15 +148,10 @@ export function Chat() {
             ))}
             {status === "submitted" && messages.at(-1)?.role === "user" && <Thinking />}
             {followups.length > 0 && (
-              <ul className="next" aria-label="Suggested next questions">
-                {followups.map((q) => (
-                  <li key={q}>
-                    <button type="button" onClick={() => ask(q)}>
-                      {q}
-                    </button>
-                  </li>
-                ))}
-              </ul>
+              <div className="next">
+                <p className="qlist-label">You could also ask</p>
+                <QuestionList questions={followups} onPick={ask} label="Suggested next questions" className="compact" />
+              </div>
             )}
           </div>
         )}
@@ -224,9 +217,9 @@ export function Chat() {
         </div>
         <div className="meta">
           <p id="disclaimer" className="m-0">
-            AI twin. Answers come from David&rsquo;s own notes and may be imperfect. For anything important,{" "}
+            I&rsquo;m an AI twin, so I can get things wrong. For anything important,{" "}
             <a href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer">
-              contact David
+              message David
             </a>
             .
           </p>
@@ -234,11 +227,7 @@ export function Chat() {
             <span className={`count${tooLong ? " over" : ""}`} aria-live="polite">
               {input.length}/{LIMITS.maxChars}
             </span>
-          ) : (
-            <span className="hint" aria-hidden="true">
-              Enter to send · Shift+Enter for a new line
-            </span>
-          )}
+          ) : null}
         </div>
       </form>
     </div>
