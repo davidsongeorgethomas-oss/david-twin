@@ -1,0 +1,62 @@
+{
+  "label": "after",
+  "avg": 0.0009826875,
+  "rows": [
+    {
+      "turn": 1,
+      "sentMessages": 1,
+      "inputTokens": 5664,
+      "outputTokens": 274,
+      "cost": 0.0007034
+    },
+    {
+      "turn": 2,
+      "sentMessages": 3,
+      "inputTokens": 8034,
+      "outputTokens": 759,
+      "cost": 0.0011829000000000002
+    },
+    {
+      "turn": 3,
+      "sentMessages": 5,
+      "inputTokens": 8296,
+      "outputTokens": 709,
+      "cost": 0.0011841
+    },
+    {
+      "turn": 4,
+      "sentMessages": 5,
+      "inputTokens": 7194,
+      "outputTokens": 671,
+      "cost": 0.0010549000000000001
+    },
+    {
+      "turn": 5,
+      "sentMessages": 5,
+      "inputTokens": 6702,
+      "outputTokens": 408,
+      "cost": 0.0008742
+    },
+    {
+      "turn": 6,
+      "sentMessages": 5,
+      "inputTokens": 7250,
+      "outputTokens": 806,
+      "cost": 0.001128
+    },
+    {
+      "turn": 7,
+      "sentMessages": 5,
+      "inputTokens": 8422,
+      "outputTokens": 568,
+      "cost": 0.0011262
+    },
+    {
+      "turn": 8,
+      "sentMessages": 5,
+      "inputTokens": 5088,
+      "outputTokens": 198,
+      "cost": 0.0006078
+    }
+  ]
+}

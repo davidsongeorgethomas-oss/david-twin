@@ -1,4 +1,4 @@
-import { createAgentUIStreamResponse } from "ai";
+import { createAgentUIStreamResponse, smoothStream } from "ai";
 import { chatModel, OFFLINE, twinAgent } from "@/lib/agent";
 import { parseChatBody } from "@/lib/chatInput";
 import { LIMIT_MESSAGES, type LimitCode } from "@/lib/limits";
@@ -48,6 +48,8 @@ export async function POST(request: Request) {
     agent: twinAgent,
     uiMessages: input.messages,
     abortSignal: request.signal,
+    // Release text word by word at an even pace instead of in bursty network chunks.
+    experimental_transform: smoothStream({ chunking: "word", delayInMs: 12 }),
     onError: (error) => {
       console.log(JSON.stringify({ evt: "chat_error", kind: error instanceof Error ? error.name : "unknown" }));
       return LIMIT_MESSAGES.unavailable;

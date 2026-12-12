@@ -14,7 +14,8 @@
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
     "pretest": "npm run index",
-    "eval": "npm run index && tsx scripts/eval.mts"
+    "eval": "npm run index && tsx scripts/eval.mts",
+    "cost-check": "npm run index && tsx scripts/cost-check.mts"
   },
   "dependencies": {
     "@ai-sdk/anthropic": "^4.0.119",

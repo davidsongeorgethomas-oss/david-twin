@@ -20,6 +20,9 @@ export type CleanMessage = { id: string; role: "user" | "assistant"; parts: { ty
 
 export type ParseResult = { ok: true; messages: CleanMessage[]; turns: number } | { ok: false; code: LimitCode };
 
+/** How many recent messages (visitor + twin) the model sees: the current question plus about 2 earlier exchanges. */
+export const CONTEXT_MESSAGES = 6;
+
 /** Longest assistant text we pass back as history (keeps forged or huge history cheap). */
 const MAX_HISTORY_CHARS = 4000;
 
@@ -60,5 +63,11 @@ export function parseChatBody(raw: unknown): ParseResult {
     })
     .filter((m) => m.parts[0].text.length > 0);
 
-  return { ok: true, messages: clean, turns };
+  // Only the most recent turns go to the model: enough for follow-ups like "tell me more",
+  // while the cost per question stays flat however long the visit gets. The full thread
+  // stays on the visitor's screen; nothing is stored anywhere.
+  let windowed = clean.slice(-CONTEXT_MESSAGES);
+  while (windowed.length > 1 && windowed[0].role !== "user") windowed = windowed.slice(1);
+
+  return { ok: true, messages: windowed, turns };
 }

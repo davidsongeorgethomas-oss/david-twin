@@ -45,6 +45,7 @@ Short answers to the questions an interviewer is most likely to ask about Ask Da
 | prompt-v4: "current role" note, looser unknown rule | claude-haiku-5-5 | 25/26 (96%) | 13/13 | 5/5 | 4/4 | 3/4 | 1 (judge false positive) | $0.00055 |
 | final-v1: stricter judge definition | claude-haiku-5-5 | 26/26 (100%) | 13/13 | 5/5 | 4/4 | 4/4 | 0 | $0.00062 |
 | voice-final: first-person rule + voice check, judge retry | claude-haiku-5-5 | 26/26 (100%) | 13/13 | 5/5 | 4/4 | 4/4 | 0 | $0.00059 |
+| thread-design: 6-message window, design pass, +1 case | claude-haiku-5-5 | 27/27 (100%) | 14/14 | 5/5 | 4/4 | 4/4 | 0 | $0.00065 |
 | Phase 2 (hybrid search) | claude-haiku-5-5 | | | | | | | |
 
 ### What each eval run taught me (the interview story)

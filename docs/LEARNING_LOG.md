@@ -130,3 +130,41 @@ A response header that tells the browser which scripts, styles, fonts and connec
 
 ### Never trust the client
 Anything the browser sends can be edited. The chat history includes earlier tool results, so the server throws those away and keeps only text, then lets the agent search the real notes again.
+
+---
+
+## Chat thread and design pass
+
+### The thread lives in the browser, not on a server
+Every question and answer stays on screen because `useChat` keeps the conversation in the page's memory (React state). Nothing is saved: closing the tab or pressing "New chat" clears it, and there's no database. This is privacy by design: the simplest way to never leak a visitor's conversation is to never store it.
+
+### Context window: the model only sees the last 6 messages
+On every turn the browser sends the whole thread, but the server passes Claude only the last 6 messages (the new question plus about two earlier exchanges), always starting with a visitor message. That's enough for follow-ups like "tell me more about that", while the cost per question stays flat however long the visit gets. The 20-turn cap still counts the whole conversation. Measured with `npm run cost-check` (an 8-question conversation): about $0.0009 per question before and after. History is small next to the system prompt and retrieved notes, so the window is a guarantee for long chats rather than a saving on short ones (at the 20-turn cap the old version would have sent 39 messages).
+
+### Measuring before changing
+I wrote the cost script and ran it before touching the code, then again after. One run varies a lot (answer length changes cost more than history does, since output tokens cost 5 times more than input), so I report the range and the mechanism, not a single number.
+
+### Smooth streaming
+The server releases the answer word by word at an even pace (`smoothStream` in the AI SDK) instead of in bursty network chunks, so text flows like typing rather than jumping in lumps.
+
+### Motion principles (Emil Kowalski)
+- **Animate only what helps.** The visitor's question eases in (240 ms, rising and scaling from 97%, anchored to the bottom-right corner it comes from). The twin's row appears in place, because it is swapped from "thinking" to "answer" as the first word arrives, and an entrance there would make the avatar jump.
+- **Strong ease-out curves** (`cubic-bezier(0.23, 1, 0.32, 1)`) start fast, so the interface feels responsive. Nothing uses ease-in.
+- **Press feedback:** buttons scale to 94 to 98% when pressed, so the interface feels like it heard you.
+- **Hover effects only on devices with a mouse** (`@media (hover: hover) and (pointer: fine)`), so phones don't get stuck hover states.
+- **Reduced motion:** visitors who ask for less motion get gentle fades only. No movement, no bouncing dots, no blinking caret.
+
+### Typing indicator and status
+Three dots in a small bubble show the twin is thinking. When it calls a tool, the dots sit beside a plain-language status ("Searching my notes for 'Geotab automations'"), so the wait has a visible reason.
+
+### Reading rhythm and typography
+A question sits close to its answer (16 px) and a new exchange gets more air (32 px), so the eye can see where each exchange starts. Answers run at about 64 characters per line with 1.68 line height. Lists get small accent-coloured dots or numbers, and bold stands out by weight, not colour.
+
+### Scroll that respects the reader
+The view follows the newest message while you're at the bottom. If you scroll up to reread, it stops pulling you down and offers a "Jump to latest" button instead.
+
+### The composer
+A raised input card with a soft shadow, a focus ring in the accent colour, a 16 px font (smaller makes iPhones zoom into the field), room for the iPhone home bar (`safe-area-inset-bottom`), and a keyboard hint that only shows on devices with a keyboard.
+
+### Nothing loaded from outside
+Fonts are self-hosted, icons are inline SVG, and there are no external scripts or styles. That's what keeps the strict Content-Security-Policy and the Observatory A+ intact.

@@ -9,7 +9,7 @@ import { pickFollowups } from "@/lib/followups";
 import { LIMIT_MESSAGES, LIMITS } from "@/lib/limits";
 import { sourcesFromParts } from "@/lib/sources";
 import { ByteMark } from "./ByteMark";
-import { Message } from "./Message";
+import { Message, Thinking } from "./Message";
 import { SuggestedQuestions } from "./SuggestedQuestions";
 
 /** The API answers errors with { message }; anything else gets a calm generic line. */
@@ -31,6 +31,9 @@ export function Chat() {
   const [input, setInput] = useState("");
   const logRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
+  // True while the visitor is reading near the bottom; false once they scroll up.
+  const pinned = useRef(true);
+  const [showJump, setShowJump] = useState(false);
 
   const busy = status === "submitted" || status === "streaming";
   const turns = messages.filter((m) => m.role === "user").length;
@@ -50,13 +53,31 @@ export function Chat() {
         )
       : [];
 
-  // Follow the answer as it streams, unless the visitor has scrolled up to read.
+  // Follow the conversation as it streams, unless the visitor has scrolled up to read.
   useEffect(() => {
     const el = logRef.current;
     if (!el) return;
-    const nearBottom = el.scrollHeight - el.scrollTop - el.clientHeight < 160;
-    if (nearBottom || status === "submitted") el.scrollTo({ top: el.scrollHeight });
+    if (status === "submitted") pinned.current = true; // a new question always brings the view down
+    if (pinned.current) el.scrollTo({ top: el.scrollHeight });
   }, [messages, status]);
+
+  function onScroll() {
+    const el = logRef.current;
+    if (!el) return;
+    const atBottom = el.scrollHeight - el.scrollTop - el.clientHeight < 80;
+    pinned.current = atBottom;
+    if (atBottom) setShowJump(false);
+    else if (el.scrollHeight - el.scrollTop - el.clientHeight > 240) setShowJump(true);
+  }
+
+  function jumpToLatest() {
+    const el = logRef.current;
+    if (!el) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    pinned.current = true;
+    setShowJump(false);
+    el.scrollTo({ top: el.scrollHeight, behavior: reduce ? "auto" : "smooth" });
+  }
 
   function ask(text: string) {
     const q = text.trim();
@@ -81,6 +102,8 @@ export function Chat() {
   function newChat() {
     stop();
     setMessages([]);
+    setShowJump(false);
+    pinned.current = true;
     if (error) clearError();
     inputRef.current?.focus();
   }
@@ -102,7 +125,15 @@ export function Chat() {
         )}
       </header>
 
-      <main className="log" ref={logRef} role="log" aria-live="polite" aria-busy={busy} aria-label="Conversation">
+      <main
+        className="log"
+        ref={logRef}
+        onScroll={onScroll}
+        role="log"
+        aria-live="polite"
+        aria-busy={busy}
+        aria-label="Conversation"
+      >
         {messages.length === 0 ? (
           <section className="empty" aria-labelledby="hello">
             <h2 id="hello">Hi, I&rsquo;m David&rsquo;s AI twin.</h2>
@@ -113,28 +144,23 @@ export function Chat() {
             <SuggestedQuestions onPick={ask} disabled={busy} />
           </section>
         ) : (
-          messages.map((m, i) => (
-            <Message key={m.id} message={m} streaming={busy && i === messages.length - 1 && m.role === "assistant"} />
-          ))
-        )}
-
-        {followups.length > 0 && (
-          <ul className="next" aria-label="Suggested next questions">
-            {followups.map((q) => (
-              <li key={q}>
-                <button type="button" onClick={() => ask(q)}>
-                  {q}
-                </button>
-              </li>
+          <div className="thread">
+            {messages.map((m, i) => (
+              <Message key={m.id} message={m} streaming={busy && i === messages.length - 1 && m.role === "assistant"} />
             ))}
-          </ul>
-        )}
-
-        {status === "submitted" && messages.at(-1)?.role === "user" && (
-          <p className="status msg">
-            <span className="pulse" aria-hidden="true" />
-            <span>Reading the question</span>
-          </p>
+            {status === "submitted" && messages.at(-1)?.role === "user" && <Thinking />}
+            {followups.length > 0 && (
+              <ul className="next" aria-label="Suggested next questions">
+                {followups.map((q) => (
+                  <li key={q}>
+                    <button type="button" onClick={() => ask(q)}>
+                      {q}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
         )}
 
         {errorText && (
@@ -157,6 +183,14 @@ export function Chat() {
       </main>
 
       <form className="composer" onSubmit={onSubmit}>
+        {showJump && (
+          <button type="button" className="jump" onClick={jumpToLatest}>
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M7 2.5v9M7 11.5 3 7.5M7 11.5l4-4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            Jump to latest
+          </button>
+        )}
         <label htmlFor="q" className="sr-only">
           Your question for David&rsquo;s AI twin
         </label>
@@ -196,9 +230,13 @@ export function Chat() {
             </a>
             .
           </p>
-          {input.length > LIMITS.maxChars * 0.8 && (
+          {input.length > LIMITS.maxChars * 0.8 ? (
             <span className={`count${tooLong ? " over" : ""}`} aria-live="polite">
               {input.length}/{LIMITS.maxChars}
+            </span>
+          ) : (
+            <span className="hint" aria-hidden="true">
+              Enter to send · Shift+Enter for a new line
             </span>
           )}
         </div>

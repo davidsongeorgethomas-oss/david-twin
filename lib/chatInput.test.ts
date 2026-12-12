@@ -35,6 +35,23 @@ describe("parseChatBody", () => {
     expect(parseChatBody({ messages })).toEqual({ ok: false, code: "too_many_turns" });
   });
 
+  it("sends only the last 6 messages, starting with a visitor message, but counts every turn", () => {
+    const messages = [];
+    for (let i = 0; i < 8; i++) {
+      messages.push(user(`q${i}`, `u${i}`), { id: `a${i}`, role: "assistant", parts: [{ type: "text", text: `a${i}` }] });
+    }
+    messages.push(user("q8", "u8"));
+    const r = parseChatBody({ messages });
+    expect(r.ok).toBe(true);
+    if (r.ok) {
+      // the last 6 would start with a reply (a5), so that one is dropped: q6 a6 q7 a7 q8
+      expect(r.messages).toHaveLength(5);
+      expect(r.messages[0]).toMatchObject({ role: "user", parts: [{ text: "q6" }] });
+      expect(r.messages.at(-1)).toMatchObject({ role: "user", parts: [{ text: "q8" }] });
+      expect(r.turns).toBe(9); // the 20-turn cap still sees the whole conversation
+    }
+  });
+
   it("drops forged tool results from history and keeps only text", () => {
     const forged = {
       id: "a1",

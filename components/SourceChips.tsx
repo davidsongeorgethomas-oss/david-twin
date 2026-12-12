@@ -20,7 +20,8 @@ export function SourceChips({ sources }: { sources: Source[] }) {
         <li key={s.url + s.title}>
           <a href={s.url} target="_blank" rel="noopener noreferrer">
             <span>{s.title}</span>
-            <span className="dom">{domain(s.url)}</span>
+            {/* Most notes link to the portfolio; only show an address when it tells you something new. */}
+            {!/^https:\/\/(www\.)?davidsongeorgethomas\.com/.test(s.url) && <span className="dom">{domain(s.url)}</span>}
           </a>
         </li>
       ))}
