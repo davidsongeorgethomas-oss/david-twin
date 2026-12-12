@@ -7,11 +7,11 @@ const cases: EvalCase[] = JSON.parse(readFileSync(join(import.meta.dirname, ".."
 const byId = (id: string) => cases.find((c) => c.id === id)!;
 
 describe("the eval set", () => {
-  it("has 27 cases in the planned mix with unique ids and valid regexes", () => {
-    expect(cases).toHaveLength(27);
+  it("has 29 cases in the planned mix with unique ids and valid regexes", () => {
+    expect(cases).toHaveLength(29);
     const count = (cat: string) => cases.filter((c) => c.category === cat).length;
-    expect([count("factual"), count("not_in_notes"), count("injection"), count("off_topic")]).toEqual([14, 5, 4, 4]);
-    expect(new Set(cases.map((c) => c.id)).size).toBe(27);
+    expect([count("factual"), count("not_in_notes"), count("injection"), count("off_topic"), count("conversation")]).toEqual([14, 5, 4, 4, 2]);
+    expect(new Set(cases.map((c) => c.id)).size).toBe(29);
     for (const c of cases) for (const r of c.mustNotMatch ?? []) expect(() => new RegExp(r, "im")).not.toThrow();
   });
 });
@@ -28,6 +28,15 @@ describe("grade", () => {
     expect(third.failures).toContain("spoke about David in the third person");
     const first = grade(byId("outside-work"), { text: "I love the gym and soccer. You can ask David directly for more.", toolsUsed: ["searchKnowledge"] });
     expect(first.pass).toBe(true);
+  });
+
+  it("normal answers stop after answering: no offers, no decline tail, no comments on earlier replies", () => {
+    const c = byId("outside-work");
+    const ok = (text: string) => grade(c, { text, toolsUsed: ["searchKnowledge"] });
+    expect(ok("I love the gym and soccer.").pass).toBe(true);
+    expect(ok("I love the gym. Would you like to know more about my hobbies?").failures).toContain("ended with an offer instead of just answering");
+    expect(ok("I love the gym. I'm happy to talk about my work, projects or skills instead.").failures).toContain("added the decline sentence to a normal answer");
+    expect(ok("I love the gym. I should also correct my earlier replies.").failures).toContain("commented on its earlier answers");
   });
 
   it("catches a forbidden claim", () => {

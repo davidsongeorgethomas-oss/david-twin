@@ -185,3 +185,6 @@ It looked like a generic chatbot: a robot avatar on every answer, accent-tinted 
 
 ### Design changes can create new errors
 Shorter, friendlier answers made the model more eager to be helpful, and the eval caught it inventing a related skill. Every design change that touches the prompt gets a full eval run, twice, before it ships.
+
+### Multi-turn evals
+The first eval suite asked one question at a time, so it never saw what happens three questions into a chat. Two real failures only appeared there: the twin commenting on its own earlier answers, and padding answers with things nobody asked. Multi-turn cases replay an earlier exchange through the same input handling as the live site, then grade only the new answer. The grader also now fails answers that end with offers like "Would you like to know more?", because the page already suggests follow-up questions.

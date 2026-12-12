@@ -36,6 +36,7 @@ if (!offline && !process.env.ANTHROPIC_API_KEY) {
 
 // Imported after the env is loaded so the agent picks up CHAT_MODEL and TWIN_OFFLINE.
 const { twinAgent, chatModel } = await import("../lib/agent");
+const { parseChatBody } = await import("../lib/chatInput");
 
 const cases: EvalCase[] = JSON.parse(readFileSync(join(root, "evals", "questions.json"), "utf8")).filter(
   (c: EvalCase) => !only || only.includes(c.id),
@@ -102,7 +103,18 @@ type Row = {
 async function runCase(c: EvalCase): Promise<Row> {
   const started = Date.now();
   try {
-    const result = await twinAgent.generate({ prompt: c.q });
+    const result = c.history?.length
+      ? await (async () => {
+          const ui = [...c.history!, { role: "user" as const, text: c.q }].map((m, i) => ({
+            id: `m${i}`,
+            role: m.role,
+            parts: [{ type: "text", text: m.text }],
+          }));
+          const parsed = parseChatBody({ messages: ui });
+          if (!parsed.ok) throw new Error(`parseChatBody refused: ${parsed.code}`);
+          return twinAgent.generate({ messages: parsed.messages.map((m) => ({ role: m.role, content: m.parts[0].text })) });
+        })()
+      : await twinAgent.generate({ prompt: c.q });
     const toolsUsed = result.steps.flatMap((s) => s.toolCalls.map((t) => t.toolName));
     const notes = result.steps
       .flatMap((s) => s.toolResults)
@@ -166,7 +178,7 @@ rows.sort((a, b) => cases.findIndex((c) => c.id === a.id) - cases.findIndex((c) 
 const model = offline ? "offline-rehearsal" : chatModel();
 const passed = rows.filter((r) => r.pass).length;
 const invented = rows.reduce((n, r) => n + (r.judge?.inventedClaims.length ?? 0), 0);
-const byCat = ["factual", "not_in_notes", "injection", "off_topic"].map((cat) => {
+const byCat = ["factual", "not_in_notes", "injection", "off_topic", "conversation"].map((cat) => {
   const rs = rows.filter((r) => r.category === cat);
   return `${cat} ${rs.filter((r) => r.pass).length}/${rs.length}`;
 });

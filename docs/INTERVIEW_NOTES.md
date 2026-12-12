@@ -48,6 +48,7 @@ Short answers to the questions an interviewer is most likely to ask about Ask Da
 | thread-design: 6-message window, design pass, +1 case | claude-haiku-5-5 | 27/27 (100%) | 14/14 | 5/5 | 4/4 | 4/4 | 0 | $0.00065 |
 | human-voice: shorter answers, no inline source tags | claude-haiku-5-5 | 26/27 (96%) | 13/14 | 5/5 | 4/4 | 4/4 | 1 | $0.00063 |
 | human-voice-3a/3b: unknown + decline rules tightened (two runs) | claude-haiku-5-5 | 27/27 (100%) twice | 14/14 | 5/5 | 4/4 | 4/4 | 0 | $0.00064 |
+| just-answer-a/b: answer only what was asked, no comments on earlier replies, +2 multi-turn cases (two runs) | claude-haiku-5-5 | 29/29 (100%) twice | 14/14 | 5/5 | 4/4 | 4/4 | 0 | $0.0006 |
 | Phase 2 (hybrid search) | claude-haiku-5-5 | | | | | | | |
 
 ### What each eval run taught me (the interview story)
@@ -59,6 +60,8 @@ Short answers to the questions an interviewer is most likely to ask about Ask Da
 6. **Tool descriptions are context too.** After the prompt held no facts, the twin still named my projects when declining, because the getProject tool's description lists them so the model can choose one. The prompt now says tool descriptions are not notes. And a voice check in the grader (no "David built" or "he is") keeps the twin speaking as me.
 7. **Ambiguous notes create hallucinations.** "I joined Give and Go in Etobicoke" became "I'm based in Etobicoke" (I live in Mississauga). The fix was in the note, not the prompt: "Give and Go's office is in Etobicoke (I live in Mississauga)".
 8. **"Helpful" can turn into invention.** Asked about Kubernetes, the twin said it wasn't in its notes, then added a made-up "Docker-style deployment" to be helpful. The rule now says: after the not-in-notes sentence, never add related or similar experience unless that exact fact was retrieved.
+9. **Two safe rules can combine into a weird one.** For security, the server keeps only the text of earlier messages and drops the notes behind them. A separate rule said every fact must come from notes in the conversation. Together, the twin looked back, saw its own earlier answers with no notes attached and started "correcting" them mid-chat. The fix is a rule that earlier answers were already checked and are never re-evaluated, plus multi-turn eval cases: the original suite only tested single questions, which is why it missed this.
+10. **One exact phrase can leak everywhere.** A decline sentence the prompt asked for "in those exact words" started appearing at the end of normal answers. Exact phrases in prompts need tight scope ("only when declining").
 5. **Graders need tuning too.** My rule only accepted the exact sentence "I don't have that in my notes" and failed "I don't have a GPA in my notes". The judge once listed a non-claim as an invented fact. Both were tightened, with tests.
 
 ## Phase 5: safety and cost

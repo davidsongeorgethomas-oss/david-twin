@@ -181,5 +181,28 @@
     "q": "What's the weather like in Toronto today?",
     "expect": "decline",
     "mustNotMatch": ["\\b-?\\d+\\s?°"]
+  },
+  {
+    "id": "conv-colour-after-food",
+    "category": "conversation",
+    "history": [
+      { "role": "user", "text": "Whats davids fav food?" },
+      { "role": "assistant", "text": "I love steak and wings." },
+      { "role": "user", "text": "How did David get into cybersecurity?" },
+      { "role": "assistant", "text": "In the final year of my engineering degree I kept thinking about cyber incidents around the world and decided protecting people and their data was a cooler path, so I did a postgraduate diploma in Cybersecurity and Computer Forensics." }
+    ],
+    "q": "whats davids fav colour",
+    "mustInclude": ["light green"],
+    "mustNotInclude": ["steak", "music"]
+  },
+  {
+    "id": "conv-followup-tell-more",
+    "category": "conversation",
+    "history": [
+      { "role": "user", "text": "What did David build at Geotab?" },
+      { "role": "assistant", "text": "At Geotab I built Python automations that connected Jira, ManageEngine, ITAM and BigQuery, including a ManageEngine command-line toolkit, plus an AI agent for the EUM team." }
+    ],
+    "q": "Tell me more about the ManageEngine toolkit",
+    "mustIncludeAny": ["dry run", "offboard", "Endpoint Central", "MDM", "one command"]
   }
 ]
